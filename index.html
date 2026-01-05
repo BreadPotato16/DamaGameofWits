@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dama of Wits</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ==================== FRONT PAGE ==================== -->
+  <div id="frontPage">
+    <div id="frontContent">
+      <h1>Dama of Wits</h1>
+      <p class="tagline">Think. Capture. Conquer.</p>
+      <div id="buttonContainer">
+        <button id="startGameBtn" class="frontBtn">Start Game</button>
+        <button id="gameMechanicsBtn" class="frontBtn">Game Mechanics</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GAME MECHANICS PANEL ==================== -->
+  <div id="gameMechanicsPanel">
+    <div class="mechanicsContent">
+      <h2>Game Mechanics</h2>
+      <ul>
+        <li><strong>Objective:</strong> Win by either: Standard Victory (capture all opponent pieces) or Time Victory (more RP after 10 mins).</li>
+        <li><strong>Board:</strong> 8x8 Dama. Standard pieces move 1 diagonal forward. Dama moves any diagonal direction.</li>
+        <li><strong>Capturing:</strong> Mandatory, including multi-jumps.</li>
+        <li><strong>Riddle & Points:</strong> Capturing a piece prompts a riddle. Correct = +1 RP, Incorrect = no penalty. RP is used for abilities.</li>
+        <li><strong>Abilities:</strong> Backward Step (1 RP) - move 1 diagonal backward. Revive Piece (3 RP) - return a piece to back row.</li>
+        <li><strong>Win Conditions:</strong> Capture Victory: opponent has no pieces. Point Victory: higher RP when timer ends. Draw if RP tied.</li>
+      </ul>
+      <button id="closeMechanicsBtn">Close</button>
+    </div>
+  </div>
+
+  <!-- ==================== GAME WRAPPER ==================== -->
+  <div class="gameWrapper">
+
+    <!-- ==== Control Buttons ==== -->
+    <div id="controlPanel">
+      <button id="restartGameBtn" class="controlBtn">Restart Game</button>
+      <button id="mainMenuBtn" class="controlBtn">Main Menu</button>
+    </div>
+
+    <!-- ===== LEFT PANEL ===== -->
+    <div id="sidePanel">
+      <div id="turnIndicator">Turn: Player 1</div>
+      <div id="timer">Time: 10:00</div>
+      <div id="rpContainer">
+        <div class="rpBox-player1">P1 RP: <span id="rpPlayer1">0</span></div>
+        <div class="rpBox-player2">P2 RP: <span id="rpPlayer2">0</span></div>
+      </div>
+    </div>
+
+    <!-- ===== BOARD ===== -->
+    <div id="board"></div>
+
+    <!-- ===== RIGHT PANEL (ABILITIES) ===== -->
+    <div id="abilityPanel">
+      <div class="abilityTitle">Abilities</div>
+      <button class="abilityBtn" id="backwardStepBtn">Backward Step (1 RP)</button>
+      <button class="abilityBtn" id="revivePieceBtn">Revive Piece (3 RP)</button>
+      <button class="abilityBtn" id="cancelAbilityBtn">Cancel</button>
+    </div>
+
+  </div>
+
+  <!-- ==================== RIDDLE POPUP ==================== -->
+  <div id="riddlePopup">
+    <div class="riddle-box">
+      <h2>Riddle Time!</h2>
+      <p id="riddleQuestion">Loading...</p>
+      <div id="riddleChoices" class="riddle-choices"></div>
+      <button id="skipRiddleBtn" class="skipBtn">Skip</button>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script src="game-logic/riddleBank.js"></script>
+  <script src="game-logic/riddle.js"></script>
+  <script src="game-logic/game.js"></script>
+  <script src="game-logic/ability-logic.js"></script>
+</body>
+</html>
